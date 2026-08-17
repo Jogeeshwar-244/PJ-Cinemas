@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>PJ-Cinemas | Movie Booking</title>
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+</head>
+
+
+<body>
+
+
+<!-- ================================================= -->
+<!-- NAVBAR -->
+<!-- ================================================= -->
+
+<header class="navbar">
+
+    <div class="logo">
+        PJ-<span>Cinemas</span>
+    </div>
+
+
+    <nav>
+
+        <a href="#home">
+            Home
+        </a>
+
+        <a href="#now-showing"
+           onclick="scrollToNowShowing()">
+            Movies
+        </a>
+
+        <a href="#theatres"
+           onclick="showTheatres()">
+            Theatres
+        </a>
+
+        <button
+            id="loginButton"
+            class="login-button"
+            onclick="openLogin()"
+        >
+            Login
+        </button>
+
+        <button
+            id="profileIcon"
+            class="profile-icon"
+            onclick="showMyTickets()"
+            style="display:none;"
+        >
+            👤
+        </button>
+
+    </nav>
+
+</header>
+
+
+
+<!-- ================================================= -->
+<!-- HOME -->
+<!-- ================================================= -->
+
+<section
+    id="home"
+    class="hero-section"
+>
+
+    <div class="hero-left">
+
+        <div class="hero-small-title">
+            WELCOME TO PJ-CINEMAS
+        </div>
+
+
+        <h1>
+
+            Cinema is not
+            <br>
+
+            just watched,
+
+            <br>
+
+            <span>
+                it's experienced.
+            </span>
+
+        </h1>
+
+
+        <p>
+
+            Every movie creates a memory,
+            every seat becomes part of the story,
+            and every show begins with PJ-Cinemas.
+
+        </p>
+
+
+        <button
+            class="hero-button"
+            onclick="showTheatres()"
+        >
+            Select Theatre
+        </button>
+
+    </div>
+
+
+
+    <div class="hero-right">
+
+        <div class="hero-photo-card">
+
+            <img
+                src="images/my-photo.jpeg"
+                alt="PJ-Cinemas"
+                onerror="this.style.display='none';"
+            >
+
+        </div>
+
+
+        <h2>
+            Jogeeshwar
+        </h2>
+
+
+        <p class="hero-photo-subtitle">
+            PJ-Cinemas
+        </p>
+
+
+        <div class="hero-quote">
+
+            CINEMA IS NOT JUST WATCHED,
+            IT'S EXPERIENCED.
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================================================= -->
+<!-- OFFERS -->
+<!-- ================================================= -->
+
+<section class="offers-section">
+
+    <div class="section-heading">
+
+        <h2>
+            Special Offers
+        </h2>
+
+        <p>
+            More tickets. More benefits.
+        </p>
+
+    </div>
+
+
+    <div class="offers-grid">
+
+
+        <div class="offer-card">
+
+            <div class="offer-icon">
+                🎟️
+            </div>
+
+            <h3>
+                3 Tickets
+            </h3>
+
+            <p>
+                Book 3 tickets and get
+                <strong>1 ticket FREE.</strong>
+            </p>
+
+            <span>
+                Automatic offer
+            </span>
+
+        </div>
+
+
+
+        <div class="offer-card">
+
+            <div class="offer-icon">
+                🍿
+            </div>
+
+            <h3>
+                5 Tickets
+            </h3>
+
+            <p>
+                Book 5 tickets and receive
+                <strong>
+                    Large Popcorn + Cool Drink FREE.
+                </strong>
+            </p>
+
+            <span>
+                Automatic offer
+            </span>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================================================= -->
+<!-- OUR THEATRES -->
+<!-- ================================================= -->
+
+<section
+    id="theatres"
+    class="theatres-section"
+>
+
+    <div class="section-heading">
+
+        <h2>
+            Our Theatres
+        </h2>
+
+        <p>
+            Select a movie from our theatres.
+        </p>
+
+    </div>
+
+
+    <div
+        id="theatreContainer"
+        class="theatre-container"
+    >
+    </div>
+
+</section>
+
+
+
+<!-- ================================================= -->
+<!-- NOW SHOWING -->
+<!-- ================================================= -->
+
+<section
+    id="now-showing"
+    class="now-showing-section"
+>
+
+    <div class="section-heading">
+
+        <h2>
+            Now Showing
+        </h2>
+
+        <p>
+            Choose your movie and book your theatre.
+        </p>
+
+    </div>
+
+
+    <div
+        id="movieGrid"
+        class="movie-grid"
+    >
+    </div>
+
+</section>
+
+
+
+<!-- ================================================= -->
+<!-- RUNNING THEATRES -->
+<!-- ================================================= -->
+
+<section
+    id="running-theatres-section"
+    class="page-section"
+    style="display:none;"
+>
+
+    <div
+        id="runningMovieInfo"
+        class="selected-movie-info"
+    >
+    </div>
+
+
+    <h2>
+        Running Theatres
+    </h2>
+
+
+    <div
+        id="runningTheatresContainer"
+        class="running-theatres-container"
+    >
+    </div>
+
+</section>
+
+
+
+<!-- ================================================= -->
+<!-- NOW SHOWING FOR SELECTED THEATRE -->
+<!-- ================================================= -->
+
+<section
+    id="showing-cinemas-section"
+    class="page-section"
+    style="display:none;"
+>
+
+    <div
+        id="selectedCinemaInfo"
+        class="selected-movie-info"
+    >
+    </div>
+
+
+    <h2>
+        Now Showing
+    </h2>
+
+
+    <div
+        id="showingCinemaContainer"
+        class="showing-cinema-container"
+    >
+    </div>
+
+</section>
+
+
+
+<!-- ================================================= -->
+<!-- SEAT BOOKING -->
+<!-- ================================================= -->
+
+<section
+    id="booking-section"
+    class="page-section booking-page"
+    style="display:none;"
+>
+
+    <div class="booking-header">
+
+        <h2>
+            Select Your Seats
+        </h2>
+
+
+        <p>
+            Movie:
+            <strong id="bookingMovieName"></strong>
+        </p>
+
+
+        <p>
+            Theatre:
+            <strong id="bookingTheatreName"></strong>
+        </p>
+
+
+        <p>
+            <strong id="bookingScreenName"></strong>
+        </p>
+
+
+        <p>
+            Show Time:
+            <strong id="bookingTimeName"></strong>
+        </p>
+
+    </div>
+
+
+
+    <div class="screen-label">
+        SCREEN
+    </div>
+
+
+    <div
+        id="seatsContainer"
+        class="seats-container"
+    >
+    </div>
+
+
+
+    <div
+        id="bookingOffer"
+        class="booking-offer no-offer"
+    >
+        Book 3 tickets for 1 FREE ticket,
+        or 5 tickets for FREE popcorn + cool drink.
+    </div>
+
+
+
+    <div class="booking-summary">
+
+        <h3>
+            Booking Summary
+        </h3>
+
+
+        <p>
+            Selected Seats:
+            <strong id="selectedSeats">
+                None
+            </strong>
+        </p>
+
+
+        <p>
+            Ticket Count:
+            <strong id="ticketCount">
+                0
+            </strong>
+        </p>
+
+
+        <p>
+            Free Tickets:
+            <strong id="freeTicketCount">
+                0
+            </strong>
+        </p>
+
+
+        <p>
+            Payable Tickets:
+            <strong id="payableTicketCount">
+                0
+            </strong>
+        </p>
+
+
+        <p>
+            Offer:
+            <strong id="selectedOffer">
+                No offer
+            </strong>
+        </p>
+
+
+        <p>
+            Food Offer:
+            <strong id="foodOffer">
+                None
+            </strong>
+        </p>
+
+
+        <p class="total-price">
+            Total:
+            ₹<strong id="totalPrice">
+                0
+            </strong>
+        </p>
+
+
+        <button
+            class="continue-button"
+            type="button"
+            onclick="continueBooking()"
+        >
+            Continue to Payment
+        </button>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================================================= -->
+<!-- PAYMENT -->
+<!-- ================================================= -->
+
+<section
+    id="payment-section"
+    class="page-section payment-page"
+    style="display:none;"
+>
+
+    <h2>
+        Payment
+    </h2>
+
+
+    <div class="payment-box">
+
+        <h3>
+            Total Amount
+        </h3>
+
+
+        <div
+            id="paymentTotal"
+            class="payment-total"
+        >
+            ₹0
+        </div>
+
+
+        <div
+            id="paymentOfferSummary"
+            class="payment-offer-summary"
+        >
+        </div>
+
+
+
+        <h3>
+            Select Payment Method
+        </h3>
+
+
+        <div class="payment-options">
+
+            <button
+                type="button"
+                onclick="selectPayment(this,'UPI')"
+            >
+                UPI
+            </button>
+
+
+            <button
+                type="button"
+                onclick="selectPayment(this,'Card')"
+            >
+                Card
+            </button>
+
+
+            <button
+                type="button"
+                onclick="selectPayment(this,'Net Banking')"
+            >
+                Net Banking
+            </button>
+
+
+            <button
+                type="button"
+                onclick="selectPayment(this,'Cash')"
+            >
+                Cash
+            </button>
+
+        </div>
+
+
+        <button
+            type="button"
+            class="pay-button"
+            onclick="makePayment()"
+        >
+            Make Payment
+        </button>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================================================= -->
+<!-- TICKET -->
+<!-- ================================================= -->
+
+<section
+    id="ticket-section"
+    class="page-section"
+    style="display:none;"
+>
+
+    <h2>
+        Booking Confirmed
+    </h2>
+
+
+    <div
+        id="ticketContainer"
+    >
+    </div>
+
+</section>
+
+
+
+<!-- ================================================= -->
+<!-- MY TICKETS -->
+<!-- ================================================= -->
+
+<section
+    id="my-tickets-section"
+    class="page-section"
+    style="display:none;"
+>
+
+    <h2>
+        My Tickets
+    </h2>
+
+
+    <div
+        id="myTicketsContainer"
+    >
+    </div>
+
+</section>
+
+
+
+<!-- ================================================= -->
+<!-- LOGIN -->
+<!-- ================================================= -->
+
+<div
+    id="loginOverlay"
+    class="login-overlay"
+    style="display:none;"
+>
+
+    <div class="login-box">
+
+        <button
+            class="close-login"
+            onclick="closeLogin()"
+        >
+            ×
+        </button>
+
+
+        <h2>
+            Login
+        </h2>
+
+
+        <div id="mobile-step">
+
+            <label>
+                Mobile Number
+            </label>
+
+
+            <input
+                id="loginMobile"
+                type="tel"
+                maxlength="10"
+                placeholder="Enter 10-digit mobile number"
+            >
+
+
+            <button
+                type="button"
+                onclick="sendOTP()"
+            >
+                Send OTP
+            </button>
+
+        </div>
+
+
+
+        <div
+            id="otp-step"
+            style="display:none;"
+        >
+
+            <label>
+                Enter OTP
+            </label>
+
+
+            <input
+                id="loginOTP"
+                type="text"
+                maxlength="6"
+                placeholder="Enter OTP"
+            >
+
+
+            <button
+                type="button"
+                onclick="verifyOTP()"
+            >
+                Verify OTP
+            </button>
+
+        </div>
+
+
+        <p id="login-message"></p>
+
+    </div>
+
+</div>
+
+
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
